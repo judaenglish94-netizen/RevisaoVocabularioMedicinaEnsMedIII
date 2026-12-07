@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado Inédito UNIT Medicina - Língua Inglesa (Terapia Musical)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050b14;
+      --space-blue: #0b192e;
+      --accent-blue: #0284c7;
+      --card-bg: rgba(13, 27, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-main: #f8f9fa;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Efeito de Estrelas no Fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 80px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header com a Logo judalogo.png */
+    .brand-header {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .custom-logo {
+      max-width: 168px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 15px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+      mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+    }
+
+    .custom-logo:hover {
+      transform: scale(1.03);
+    }
+
+    /* Container Principal no padrão espacial */
+    .space-container {
+      width: 100%;
+      max-width: 790px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border: 3px solid var(--card-border);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 78vh;
+      min-height: 500px;
+    }
+
+    /* Scrollbar personalizada em tom azul espacial */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.6);
+    }
+
+    /* Estilos específicos para Drag & Drop da Questão 11 */
+    .draggable-word {
+      cursor: grab;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .draggable-word:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .drop-zone {
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: #38bdf8;
+      background-color: rgba(2, 132, 199, 0.25);
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Cabeçalho com Logo judalogo.png Centralizada -->
+  <header class="brand-header">
+    <img src="judalogo.png" alt="JM Logo" class="custom-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=JM+LOGO';">
+  </header>
+
+  <!-- Contentor Principal -->
+  <main class="space-container">
+
+    <!-- Barra Superior de Navegação do Quiz -->
+    <div id="top-nav-bar" class="hidden bg-slate-900/90 border-b border-slate-700 p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1.5 px-3 rounded-full text-xs transition flex items-center gap-1 shadow">
+        ← Início
+      </button>
+
+      <!-- Navegador de Números de Questões (1 a 11) -->
+      <div id="question-nav-menu" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
+        <!-- Gerado Dinamicamente -->
+      </div>
+    </div>
+
+    <!-- Área de Conteúdo Interno -->
+    <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+      <!-- Tela Inicial / Questões -->
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="text-center text-[11px] text-slate-400 mt-3 opacity-80 shrink-0 relative z-10">
+    <p>Simulado Inédito Padrão UNIT / Strix • Medicina (Língua Inglesa)</p>
+    <p class="text-[9px] text-slate-500 mt-0.5">Uso estritamente educacional.</p>
+  </footer>
+
+  <script>
+    // Texto Base (3 parágrafos densos de ~8 linhas cada, 7 palavras-chave destacadas em negrito, dados reais WHO/JAMA/Cochrane/NIH)
+    const baseTextHTML = `
+      <div class="space-y-3 text-justify">
+        <p>
+          In contemporary clinical settings, music therapy has evolved from an informal bedside comfort into a rigorous, evidence-based adjunct to conventional medical care. According to the World Health Organization (WHO) Health Evidence Network synthesis report, engaging with structured musical interventions significantly reduces perioperative anxiety and lowers serum cortisol levels across diverse patient populations. Furthermore, a 2022 systematic review and meta-analysis published in <em>JAMA Network Open</em>, evaluating 26 clinical trials, demonstrated that music-based interventions yield clinically meaningful improvements in health-related quality of life comparable to established behavioral therapies. Consequently, hospital clinicians increasingly recognize that rhythmic auditory stimulation is not merely a passive distraction, <span class="underline decoration-dotted">but rather</span> a targeted neurobiological tool capable of <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">modulating</strong> autonomic stress responses and accelerating post-surgical <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">recovery</strong>.
+        </p>
+        <p>
+          Beyond emotional relief, neurological rehabilitation relies heavily on music to rebuild damaged sensorimotor and cognitive circuits following stroke or traumatic brain injury. Data from a comprehensive Cochrane Systematic Review revealed that rhythmic auditory stimulation—one of <span class="underline decoration-dotted">the most reliable</span> non-invasive techniques in neurorehabilitation—produces <span class="underline decoration-dotted">more pronounced</span> gains in gait velocity and stride symmetry than standard physical therapy alone. When patients synchronize movements to an external musical beat, auditory-motor pathways <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">entrain</strong> neural oscillations in the motor cortex and basal ganglia, bypassing impaired brain regions. <span class="underline decoration-dotted">As</span> damaged networks reorganize through repeated rhythmic cueing, patients gradually <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">regain</strong> lost motor coordination and verbal fluency even months after an acute neurological event.
+        </p>
+        <p>
+          Nevertheless, integrating music therapy into mainstream hospital protocols <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">requires</strong> individualized clinical assessment rather than generic background playlists. A 2023 National Institutes of Health (NIH) report on oncology and palliative care noted that patient-preferred live music led to a <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">substantial</strong> decrease in self-reported pain intensity and opioid analgesic consumption during invasive procedures. <span class="underline decoration-dotted">Although</span> some hospital administrators assume that hiring credentialed music therapists <span class="underline decoration-dotted">eventually</span> inflates institutional budgets, evidence shows that shortened hospital stays and reduced medication reliance <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">offset</strong> initial staffing expenses. Therefore, multidisciplinary medical teams <span class="underline decoration-dotted">have incorporated</span> structured musical protocols, <span class="underline decoration-dotted">such as</span> personalized preoperative listening and guided rhythmic breathing, to optimize patient-centered outcomes.
+        </p>
+      </div>
+    `;
+
+    // Banco Base das 11 Questões (padrão UNIT / Strix Medicina, sem asteriscos literais e sem quebras de linha não escapadas em strings JS)
+    const rawQuestionsData = [
+      // QUESTÕES 1 A 4: Compreensão Textual Contextualizada
+      {
+        id: 1,
+        type: 'mcq',
+        category: 'Reading Comprehension • Main Purpose',
+        officialNumber: 'QUESTÃO 01',
+        showText: true,
+        prompt: "Considering the overall structure and evidence presented across the three paragraphs, the primary objective of the passage is to",
+        options: [
+          "argue that music therapy should completely replace pharmacological painkillers and conventional physical therapy in hospitals.",
+          "examine the clinical, neurobiological, and economic benefits of integrating evidence-based music therapy into patient care.",
+          "demonstrate that generic background playlists in waiting rooms are sufficient to lower serum cortisol in surgical patients.",
+          "criticize the World Health Organization for overestimating the impact of behavioral therapies on health-related quality of life.",
+          "prove that rhythmic auditory stimulation is effective only during the first few days following an acute stroke."
+        ],
+        correctIndex: 1,
+        explanationBody: "<strong>Justificativa:</strong> Ao longo dos três parágrafos, o texto analisa como a terapia musical reduz ansiedade, cortisol e melhora a qualidade de vida (1º parágrafo), detalha os mecanismos neurobiológicos na reabilitação motora e cognitiva pós-AVC (2º parágrafo) e conclui demonstrando os benefícios analgésicos e o custo-benefício hospitalar da adoção de protocolos individualizados (3º parágrafo).<br><br><strong>Por que as demais estão incorretas:</strong><br>• O texto define a terapia musical como um complemento rigoroso (<em>adjunct</em>) aos cuidados convencionais, e não como substituta total de remédios ou fisioterapia.<br>• O 3º parágrafo afirma justamente o oposto sobre playlists genéricas: exige-se avaliação clínica individualizada em vez de playlists genéricas de fundo.<br>• Não há qualquer crítica à OMS no texto.<br>• O 2º parágrafo esclarece que os pacientes recuperam a coordenação e a fluência verbal mesmo meses (<em>even months</em>) após um evento neurológico agudo."
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: 'Reading Comprehension • Paragraph 2 Inference',
+        officialNumber: 'QUESTÃO 02',
+        showText: true,
+        prompt: "Based on the neurorehabilitation mechanisms explained in the second paragraph, it is correct to infer that rhythmic auditory stimulation helps stroke patients mainly because",
+        options: [
+          "external musical beats synchronize neural activity in motor brain areas, creating alternative routes around damaged circuits.",
+          "listening passively to classical melodies eliminates the need for physical movement during gait rehabilitation.",
+          "auditory stimuli permanently regenerate dead neurons inside the basal ganglia within a few hours of treatment.",
+          "standard physical therapy fails to produce any measurable improvement in stride symmetry without musical accompaniment.",
+          "verbal fluency recovers faster than walking velocity whenever patients compose their own rhythmic exercises."
+        ],
+        correctIndex: 0,
+        explanationBody: "<strong>Justificativa:</strong> No 2º parágrafo, explica-se que, quando os pacientes sincronizam seus movimentos a uma batida musical externa, as vias auditivo-motoras sincronizam (<em>entrain</em>) as oscilações neurais no córtex motor e nos gânglios da base, contornando (<em>bypassing</em>) as regiões cerebrais lesionadas.<br><br><strong>Por que as demais estão incorretas:</strong><br>• O texto menciona sincronizar movimentos (<em>synchronize movements</em>), não escuta passiva sem atividade física.<br>• Não há afirmação de regeneração permanente de neurônios mortos em poucas horas.<br>• O texto afirma que a estimulação rítmica produz ganhos <em>mais pronunciados</em> do que a fisioterapia isolada, não que a fisioterapia isolada falhe totalmente.<br>• Não há comparação de velocidade entre recuperação da fluência verbal e da marcha."
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: 'Reading Comprehension • Paragraph 3 Inference',
+        officialNumber: 'QUESTÃO 03',
+        showText: true,
+        prompt: "According to the third paragraph, which financial misconception often makes hospital administrators hesitant to hire credentialed music therapists?",
+        options: [
+          "They assume that oncology patients prefer opioid analgesics over live musical interventions during invasive procedures.",
+          "They believe that staffing costs for music therapists increase overall expenses, overlooking savings from shorter hospitalizations.",
+          "They fear that personalized preoperative listening delays surgical schedules and lowers multidisciplinary team efficiency.",
+          "They contend that the National Institutes of Health lacks empirical evidence supporting music therapy in palliative care.",
+          "They argue that generic background playlists produce the exact same analgesic outcomes without requiring trained professionals."
+        ],
+        correctIndex: 1,
+        explanationBody: "<strong>Justificativa:</strong> O 3º parágrafo aponta explicitamente essa visão equivocada: embora alguns administradores hospitalares presumam que contratar musicoterapeutas credenciados acabe inflacionando os orçamentos institucionais (<em>inflates institutional budgets</em>), as evidências mostram que internações mais curtas e menor uso de medicamentos compensam (<em>offset</em>) os custos iniciais com pessoal.<br><br><strong>Por que as demais estão incorretas:</strong><br>• O relatório do NIH mostrou redução no consumo de opioides com música ao vivo escolhida pelo paciente.<br>• Não há menção a atrasos em cronogramas cirúrgicos.<br>• O relatório do NIH justamente fornece a evidência empírica em oncologia e cuidados paliativos.<br>• Os administradores não fazem essa alegação sobre playlists no texto; a necessidade de avaliação individualizada é um argumento clínico do autor."
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: 'Reading Comprehension • Statement Analysis',
+        officialNumber: 'QUESTÃO 04',
+        showText: true,
+        prompt: "Read the following statements based on the empirical findings cited in the passage:\nI. A 2022 meta-analysis in JAMA Network Open found that music interventions improve quality of life at levels comparable to behavioral therapies.\nII. Structured musical interventions have been shown to reduce perioperative anxiety and lower serum cortisol levels.\nIII. Generic background playlists played in hospital corridors are sufficient to reduce opioid consumption in oncology patients.\nIV. Multidisciplinary medical teams have adopted personalized preoperative listening to enhance patient-centered care.\n\nAccording to the text, the correct statements are only:",
+        options: [
+          "I and III.",
+          "II and III.",
+          "I, II and III.",
+          "I, II and IV.",
+          "II, III and IV."
+        ],
+        correctIndex: 3,
+        explanationBody: "<strong>Justificativa:</strong> Apenas as afirmativas <strong>I, II e IV</strong> estão corretas.<br><br><strong>Análise das afirmativas:</strong><br>• <strong>I (Verdadeira):</strong> O 1º parágrafo relata que a revisão sistemática de 2022 na <em>JAMA Network Open</em> (26 ensaios clínicos) demonstrou melhorias clinicamente significativas na qualidade de vida comparáveis às terapias comportamentais estabelecidas.<br>• <strong>II (Verdadeira):</strong> O relatório da OMS citado no 1º parágrafo confirma a redução significativa da ansiedade perioperatória e dos níveis séricos de cortisol.<br>• <strong>III (Falsa):</strong> O 3º parágrafo afirma que a integração eficaz exige avaliação clínica individualizada em vez de playlists genéricas de fundo, e que a redução de opioides ocorreu com música ao vivo escolhida pelo paciente (<em>patient-preferred live music</em>).<br>• <strong>IV (Verdadeira):</strong> O encerramento do texto confirma que equipes médicas multidisciplinares têm incorporado protocolos como a escuta pré-operatória personalizada."
+      },
+
+      // QUESTÕES 5 A 10: Conectivos, Falsos Cognatos, Tempos Verbais, Comparativos e Vocabulário Padrão UNIT/Strix
+      {
+        id: 5,
+        type: 'mcq',
+        category: 'Cohesion & Connectors',
+        officialNumber: 'QUESTÃO 05',
+        showText: true,
+        prompt: "In the third paragraph, the connector \"Although\" in \"Although some hospital administrators assume that hiring credentialed music therapists eventually inflates institutional budgets, evidence shows that shortened hospital stays...\" introduces an idea of",
+        options: [
+          "condition, indicating that hospital stays only shorten when institutional budgets are expanded.",
+          "concession, contrasting an administrative assumption about costs with actual evidence of financial savings.",
+          "consequence, proving that hiring music therapists is the direct cause of higher hospital deficits.",
+          "purpose, explaining why administrators deliberately restrict palliative care budgets.",
+          "addition, reinforcing the idea that opioid consumption increases alongside staffing expenses."
+        ],
+        correctIndex: 1,
+        explanationBody: "<strong>Justificativa:</strong> A conjunção subordinativa <strong>'Although'</strong> (Embora / Ainda que) estabelece uma relação de <strong>concessão/contraste</strong>. Ela contrapõe a suposição de alguns gestores hospitalares (de que contratar musicoterapeutas encarece o orçamento) aos dados reais (de que a redução do tempo de internação e de medicamentos compensa esse gasto).<br><br><strong>Por que as demais estão incorretas:</strong><br>• Condição seria introduzida por <em>if</em> ou <em>unless</em>.<br>• Consequência seria introduzida por <em>therefore</em> ou <em>consequently</em>.<br>• Finalidade exigiria conectivos como <em>in order to</em> ou <em>so that</em>.<br>• Adição seria marcada por <em>furthermore</em> ou <em>moreover</em>."
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        category: 'False Cognates & Vocabulary in Context',
+        officialNumber: 'QUESTÃO 06',
+        showText: true,
+        prompt: "In the third paragraph, the word \"eventually\" in \"hiring credentialed music therapists eventually inflates institutional budgets\" is a frequent false cognate for Portuguese speakers. In this context, it means",
+        options: [
+          "occasionally or sporadically, depending on seasonal hospital admissions.",
+          "accidentally or by chance, without any financial planning.",
+          "ultimately or in the long run, as a final cumulative outcome.",
+          "temporarily or briefly, lasting only during invasive oncology procedures.",
+          "rarely or almost never, due to strict federal budget regulations."
+        ],
+        correctIndex: 2,
+        explanationBody: "<strong>Justificativa:</strong> <strong>'Eventually'</strong> é um dos falsos cognatos mais cobrados em provas de Medicina: não significa 'eventualmente/ocasionalmente' (que em inglês se diz <em>occasionally</em>), mas sim <strong>'no fim das contas / a longo prazo / finalmente'</strong> (<em>ultimately / in the long run</em>).<br><br><strong>Por que as demais estão incorretas:</strong><br>• 'Ocasionalmente' traduz o falso amigo literal em português, que é a pegadinha clássica da banca.<br>• 'Por acaso' (<em>by chance</em>), 'temporariamente' (<em>temporarily</em>) e 'raramente' (<em>rarely</em>) não refletem o sentido de consequência final."
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        category: 'Grammar in Context • Verb Tenses',
+        officialNumber: 'QUESTÃO 07',
+        showText: true,
+        prompt: "Regarding the verb form \"have incorporated\" in the last sentence of the passage (\"Therefore, multidisciplinary medical teams have incorporated structured musical protocols...\"), it is grammatically and semantically correct to state that it",
+        options: [
+          "refers to an outdated hospital practice that was discontinued after the 2023 NIH report.",
+          "expresses a purely hypothetical action that would only occur if opioid analgesics were banned.",
+          "describes an ongoing adoption that began in the past and continues into the present.",
+          "indicates a single completed event located at a fixed, finished date in the past.",
+          "functions as a passive structure showing that medical teams are forced to follow external playlists."
+        ],
+        correctIndex: 2,
+        explanationBody: "<strong>Justificativa:</strong> A locução verbal <strong>'have incorporated'</strong> está no <strong>Present Perfect</strong>, tempo verbal utilizado para descrever ações ou mudanças iniciadas no passado que permanecem ativas e relevantes no momento presente.<br><br><strong>Por que as demais estão incorretas:</strong><br>• Práticas encerradas ou datadas no passado sem vínculo com o presente exigiriam o <em>Simple Past</em>.<br>• Hipóteses exigiriam verbos modais como <em>would</em> ou <em>could</em>.<br>• A forma verbal está na voz ativa (<em>have incorporated</em>), não na passiva (<em>have been incorporated</em>)."
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: 'Grammar in Context • Degrees of Comparison',
+        officialNumber: 'QUESTÃO 08',
+        showText: true,
+        prompt: "In the second paragraph, compare the underlined expressions \"the most reliable\" (in \"one of the most reliable non-invasive techniques\") and \"more pronounced\" (in \"produces more pronounced gains in gait velocity... than standard physical therapy\"). Grammatically, it is correct to say that",
+        options: [
+          "both expressions are in the comparative degree of superiority, contrasting two rehabilitation methods.",
+          "\"the most reliable\" is in the superlative degree, whereas \"more pronounced\" is in the comparative degree.",
+          "both expressions are in the superlative degree, proving that no other therapy works for stroke patients.",
+          "\"the most reliable\" expresses inferiority, while \"more pronounced\" expresses equality between therapies.",
+          "neither expression involves degree comparison, since multi-syllable adjectives cannot be inflected in English."
+        ],
+        correctIndex: 1,
+        explanationBody: "<strong>Justificativa:</strong> Em <em>'the most reliable'</em> ('a mais confiável'), temos o <strong>grau superlativo de superioridade</strong>; já em <em>'more pronounced [...] than'</em> ('ganhos mais pronunciados do que'), temos o <strong>grau comparativo de superioridade</strong>.<br><br><strong>Por que as demais estão incorretas:</strong><br>• As duas estruturas pertencem a graus diferentes (superlativo vs. comparativo), e nenhuma expressa inferioridade ou igualdade.<br>• Adjetivos longos formam graus de comparação analiticamente com <em>more</em> e <em>the most</em>."
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: 'Cohesion & Discourse Markers',
+        officialNumber: 'QUESTÃO 09',
+        showText: true,
+        prompt: "Analyze the underlined discourse markers across the text:\n1. \"but rather\" (Paragraph 1)\n2. \"As\" (in \"As damaged networks reorganize\", Paragraph 2)\n3. \"such as\" (Paragraph 3)\n\nRespectively, these three expressions convey ideas of",
+        options: [
+          "addition, condition, and conclusion.",
+          "correction/contrast, simultaneous progression/cause, and exemplification.",
+          "concession, purpose, and chronological sequence.",
+          "comparison, contradiction, and restriction.",
+          "cause, hypothetical result, and summarization."
+        ],
+        correctIndex: 1,
+        explanationBody: "<strong>Justificativa:</strong><br>1. <strong>'but rather'</strong> ('mas sim / pelo contrário') introduz <strong>correção/contraste</strong> após uma negação (<em>not merely..., but rather...</em>).<br>2. <strong>'As'</strong> em <em>'As damaged networks reorganize'</em> ('À medida que / Conforme as redes danificadas se reorganizam') indica <strong>progressão simultânea / causa</strong>.<br>3. <strong>'such as'</strong> ('tais como / como por exemplo') introduz <strong>exemplificação</strong>."
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: 'Vocabulary • Semantic Trap (UNIT Pattern)',
+        officialNumber: 'QUESTÃO 10',
+        showText: true,
+        prompt: "Following the vocabulary pattern of the passage, identify the ONLY pair in which the word from the text has NOT been correctly defined by a contextual synonym:",
+        options: [
+          "\"adjunct\" (Paragraph 1) — complement / supplement",
+          "\"yield\" (Paragraph 1) — produce / generate",
+          "\"bypassing\" (Paragraph 2) — circumventing / routing around",
+          "\"credentialed\" (Paragraph 3) — certified / qualified",
+          "\"relies\" (Paragraph 2) — distrusts / rejects"
+        ],
+        correctIndex: 4,
+        explanationBody: "<strong>Justificativa:</strong> Seguindo o modelo clássico da banca UNIT/Strix (<em>'has NOT been correctly defined'</em>), a única alternativa falsa apresenta <strong>antônimos</strong> disfarçados de sinônimos: o verbo <strong>'relies (on)'</strong> significa <strong>'depende de / apoia-se em / confia em'</strong>, enquanto <strong>'distrusts / rejects'</strong> significam <strong>'desconfia / rejeita'</strong>.<br><br><strong>Conferência dos sinônimos válidos:</strong><br>• <em>adjunct</em> (adjunto/complemento) = <em>complement / supplement</em>.<br>• <em>yield</em> (produzir/gerar) = <em>produce / generate</em>.<br>• <em>bypassing</em> (contornando/desviando de) = <em>circumventing / routing around</em>.<br>• <em>credentialed</em> (credenciado/habilitado) = <em>certified / qualified</em>."
+      },
+
+      // QUESTÃO 11: Drag-and-Drop (7 palavras-chave destacadas em negrito no texto -> definições)
+      {
+        id: 11,
+        type: 'dnd',
+        category: 'Interactive Vocabulary Matching • Bold Keywords',
+        officialNumber: 'QUESTÃO 11',
+        showText: true,
+        prompt: "Drag and drop each of the 7 highlighted keywords from the text (or tap a word and then tap its target box) into its corresponding definition in English:",
+        items: [
+          {
+            id: 'modulating',
+            word: 'modulating',
+            definition: 'Regulating, adjusting, or exerting a modifying influence on a physiological process.'
+          },
+          {
+            id: 'recovery',
+            word: 'recovery',
+            definition: 'A return to a normal state of health, strength, or physical function after illness or surgery.'
+          },
+          {
+            id: 'entrain',
+            word: 'entrain',
+            definition: 'To synchronize biological or neural rhythms with an external periodic stimulus, such as a musical beat.'
+          },
+          {
+            id: 'regain',
+            word: 'regain',
+            definition: 'To obtain possession or use of an ability or function once more after losing it.'
+          },
+          {
+            id: 'requires',
+            word: 'requires',
+            definition: 'Needs something as an essential condition or necessary component for a specific purpose.'
+          },
+          {
+            id: 'substantial',
+            word: 'substantial',
+            definition: 'Of considerable importance, size, or degree; significant.'
+          },
+          {
+            id: 'offset',
+            word: 'offset',
+            definition: 'To counterbalance, compensate for, or neutralize an initial cost or disadvantage.'
+          }
+        ],
+        explanationBody: "<strong>Gabarito Comentado da Associação Lexical (Questão 11):</strong><br><br>• <strong>modulating</strong> (<em>modulando / regulando</em>): Regular ou ajustar a intensidade de uma resposta fisiológica (no texto: modular respostas autonômicas ao estresse).<br>• <strong>recovery</strong> (<em>recuperação</em>): Retorno ao estado normal de saúde e função física após cirurgia ou doença.<br>• <strong>entrain</strong> (<em>sincronizar / arrastar ritmicamente</em>): Alinhar ritmos biológicos ou oscilações neurais a um estímulo rítmico externo.<br>• <strong>regain</strong> (<em>readquirir / recuperar</em>): Voltar a ter uma capacidade ou função perdida (no texto: recuperar a coordenação motora e a fluência verbal).<br>• <strong>requires</strong> (<em>exige / requer</em>): Necessita de algo como condição essencial (no texto: integrar a terapia musical exige avaliação clínica individualizada).<br>• <strong>substantial</strong> (<em>substancial / considerável</em>): De grande magnitude ou importância (no texto: redução substancial na intensidade da dor).<br>• <strong>offset</strong> (<em>compensar / contrabalançar</em>): Equilibrar ou anular um custo inicial por meio de um benefício equivalente (no texto: internações mais curtas compensam os gastos com equipe)."
+      }
+    ];
+
+    // Estado Global da Aplicação
+    let questionsData = [];
+    let currentView = 'welcome';
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let checkedQuestions = {};
+    let selectedWordForTap = null;
+    let shuffledWordsPool = [];
+
+    // Embaralhamento Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Constrói as questões randomizando a sequência de alternativas (evitando repetição consecutiva e padrões previsíveis) e embaralhando a Q11
+    function buildRandomizedQuestions() {
+      let prevCorrectIdx = -1;
+      let prevPrevCorrectIdx = -1;
+
+      questionsData = rawQuestionsData.map((q) => {
+        if (q.type === 'mcq') {
+          const indexedOpts = q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.correctIndex
+          }));
+
+          let shuffledOpts = shuffleArray(indexedOpts);
+          let newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+
+          // Evita repetir a mesma letra correta em questões consecutivas e evita progressões lineares simples (ex.: A-B-C)
+          let guard = 0;
+          while (
+            (newCorrectIdx === prevCorrectIdx ||
+              (prevPrevCorrectIdx !== -1 &&
+                prevCorrectIdx - prevPrevCorrectIdx === newCorrectIdx - prevCorrectIdx &&
+                Math.abs(newCorrectIdx - prevCorrectIdx) === 1)) &&
+            guard < 25
+          ) {
+            shuffledOpts = shuffleArray(indexedOpts);
+            newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+            guard++;
+          }
+          prevPrevCorrectIdx = prevCorrectIdx;
+          prevCorrectIdx = newCorrectIdx;
+
+          return {
+            ...q,
+            options: shuffledOpts.map(o => o.text),
+            correctIndex: newCorrectIdx
+          };
+        } else {
+          return {
+            ...q,
+            items: shuffleArray(q.items)
+          };
+        }
+      });
+
+      const q11 = questionsData[10];
+      shuffledWordsPool = shuffleArray(q11.items);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildRandomizedQuestions();
+      renderWelcomeScreen();
+    });
+
+    function startQuiz() {
+      buildRandomizedQuestions();
+      currentView = 'quiz';
+      currentQuestionIndex = 0;
+      userAnswers = {};
+      checkedQuestions = {};
+      selectedWordForTap = null;
+
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function goToMenu() {
+      currentView = 'welcome';
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      renderWelcomeScreen();
+    }
+
+    // Tela de Boas-Vindas
+    function renderWelcomeScreen() {
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="text-center py-3 space-y-4">
+          <div class="inline-block bg-sky-900/60 text-sky-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-sky-500/50">
+            Simulado Inédito • Padrão UNIT / Strix Medicina
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Clinical Music Therapy & Patient Recovery
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+            Este simulado inédito foi estruturado no nível de exigência das provas de Medicina da <strong>UNIT / FITS (Banca Strix)</strong>, combinando leitura científica sobre os benefícios clínicos da terapia musical com dados reais (OMS, <em>JAMA Network Open</em>, <em>Cochrane Systematic Review</em> e <em>NIH</em>) e gabarito randomizado.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-1 text-left">
+            <div class="bg-slate-800/80 border border-sky-500/50 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Questões 01 a 04</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Compreensão Textual</h3>
+              <p class="text-xs text-slate-400 mt-1">Objetivo global, inferências por parágrafo e análise de afirmativas (I a IV).</p>
+            </div>
+            <div class="bg-slate-800/80 border border-sky-500/50 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Questões 05 a 10</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Gramática & Semântica</h3>
+              <p class="text-xs text-slate-400 mt-1">Conectivos, falsos cognatos, <em>Present Perfect</em>, comparativos e armadilhas lexicais.</p>
+            </div>
+            <div class="bg-slate-800/80 border border-emerald-500/50 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Questão 11</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Desafio Drag & Drop</h3>
+              <p class="text-xs text-slate-400 mt-1">Arraste os 7 termos-chave destacados em negrito no texto para suas definições.</p>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-3 px-8 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
+              Iniciar Simulado (11 Questões) →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Navegador Superior de Questões (1 a 11)
+    function renderQuestionMenu() {
+      const navMenu = document.getElementById('question-nav-menu');
+      navMenu.innerHTML = '';
+
+      questionsData.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = idx + 1;
+
+        let btnClasses = "w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border shrink-0 ";
+
+        const isAnswered = q.type === 'mcq'
+          ? userAnswers[idx] !== undefined
+          : (userAnswers[idx] && Object.keys(userAnswers[idx]).length === q.items.length);
+
+        if (idx === currentQuestionIndex) {
+          btnClasses += "bg-sky-600 text-white border-white ring-2 ring-sky-400 ";
+        } else if (checkedQuestions[idx]) {
+          const isFullyCorrect = checkQuestionScore(idx) === 1;
+          if (isFullyCorrect) {
+            btnClasses += "bg-emerald-900/80 text-emerald-300 border-emerald-500 ";
+          } else {
+            btnClasses += "bg-red-900/80 text-red-300 border-red-500 ";
+          }
+        } else if (isAnswered) {
+          btnClasses += "bg-sky-900/80 text-sky-200 border-sky-400 ";
+        } else {
+          btnClasses += "bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700 ";
+        }
+
+        btn.className = btnClasses;
+        btn.onclick = () => {
+          currentQuestionIndex = idx;
+          selectedWordForTap = null;
+          renderQuestionMenu();
+          renderCurrentQuestion();
+        };
+        navMenu.appendChild(btn);
+      });
+    }
+
+    function checkQuestionScore(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') {
+        return userAnswers[idx] === q.correctIndex ? 1 : 0;
+      } else {
+        const mapping = userAnswers[idx] || {};
+        let hits = 0;
+        q.items.forEach(item => {
+          if (mapping[item.id] === item.id) hits++;
+        });
+        return hits / q.items.length;
+      }
+    }
+
+    // Renderiza a Questão Atual (1–10 MCQ ou 11 Drag-and-Drop)
+    function renderCurrentQuestion() {
+      const q = questionsData[currentQuestionIndex];
+      const isChecked = checkedQuestions[currentQuestionIndex] || false;
+      const appContent = document.getElementById('app-content');
+      const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `
+        <div class="space-y-3">
+          <!-- Cabeçalho da Questão -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${q.category}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">${q.officialNumber} (Questão ${currentQuestionIndex + 1} de ${questionsData.length})</h2>
+            </div>
+            <button onclick="toggleBaseText()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 px-3 py-1 rounded-full transition">
+              📖 Mostrar / Ocultar Texto Base
+            </button>
+          </div>
+
+          <!-- Texto Base Recolhível (Aberto por padrão) -->
+          <div id="base-text-box" class="bg-slate-900/80 border-l-4 border-sky-500 p-3.5 rounded-r-xl text-xs sm:text-[13px] text-slate-200 leading-relaxed shadow-inner">
+            ${baseTextHTML}
+          </div>
+
+          <!-- Enunciado -->
+          <p class="text-xs sm:text-sm font-bold text-white whitespace-pre-line pt-1">
+            ${q.prompt}
+          </p>
+      `;
+
+      if (q.type === 'mcq') {
+        const selectedOption = userAnswers[currentQuestionIndex];
+
+        html += `<div class="space-y-2.5 pt-1">`;
+        q.options.forEach((optText, optIdx) => {
+          let labelColor = "bg-slate-700 text-slate-200";
+          let cardStyle = "border-slate-700 hover:border-sky-400 bg-slate-800/70 hover:bg-slate-700/80";
+
+          if (selectedOption === optIdx) {
+            labelColor = "bg-sky-500 text-white";
+            cardStyle = "border-sky-400 bg-sky-700/60 ring-1 ring-sky-400";
+          }
+
+          if (isChecked) {
+            if (optIdx === q.correctIndex) {
+              labelColor = "bg-emerald-500 text-white";
+              cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
+            } else if (selectedOption === optIdx && optIdx !== q.correctIndex) {
+              labelColor = "bg-red-500 text-white";
+              cardStyle = "border-red-500 bg-red-900/80";
+            } else {
+              cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
+            }
+          }
+
+          html += `
+            <button
+              onclick="selectOption(${optIdx})"
+              ${isChecked ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
+              <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
+                ${optionLabels[optIdx]}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
+                ${optText}
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else {
+        // Renderização da Questão 11: Drag & Drop (e suporte a Tap-to-Place para Mobile)
+        const currentMapping = userAnswers[currentQuestionIndex] || {};
+        const placedWordIds = Object.values(currentMapping);
+        const availableWords = shuffledWordsPool.filter(item => !placedWordIds.includes(item.id));
+
+        html += `
+          <div class="space-y-3 pt-1">
+            <!-- Banco de Palavras Arrastáveis -->
+            <div class="bg-slate-900/90 border border-sky-500/50 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-sky-300">Banco de Palavras-Chave (Arraste ou Toque para Selecionar):</span>
+                ${!isChecked && placedWordIds.length > 0 ? `
+                  <button onclick="resetDnD()" class="text-[11px] text-amber-300 hover:text-amber-200 underline font-semibold">
+                    Limpar associações
+                  </button>
+                ` : ''}
+              </div>
+              <div
+                id="word-bank"
+                ondragover="allowDrop(event)"
+                ondrop="dropToBank(event)"
+                class="flex flex-wrap gap-2 min-h-[42px] items-center">
+                ${availableWords.length > 0 ? availableWords.map(item => `
+                  <div
+                    draggable="${!isChecked}"
+                    ondragstart="dragStart(event, '${item.id}')"
+                    onclick="handleWordTap('${item.id}')"
+                    class="draggable-word px-3 py-1.5 rounded-lg font-bold text-xs sm:text-sm border-2 shadow ${selectedWordForTap === item.id ? 'bg-amber-500 text-slate-950 border-white ring-2 ring-amber-300' : 'bg-sky-600 hover:bg-sky-500 text-white border-sky-300'}">
+                    ${item.word}
+                  </div>
+                `).join('') : `<span class="text-xs text-slate-400 italic">Todas as 7 palavras foram posicionadas abaixo. Clique em "Verificar" para conferir.</span>`}
+              </div>
+            </div>
+
+            <!-- 7 Caixas de Definição (Alvos de Drop) -->
+            <div class="space-y-2">
+              ${q.items.map((defItem, i) => {
+                const assignedWordId = currentMapping[defItem.id];
+                const assignedObj = q.items.find(x => x.id === assignedWordId);
+
+                let zoneBorder = "border-slate-600 bg-slate-800/70";
+                let badgeStyle = "bg-sky-700 text-white border-sky-400";
+
+                if (isChecked) {
+                  if (assignedWordId === defItem.id) {
+                    zoneBorder = "border-emerald-500 bg-emerald-950/60";
+                    badgeStyle = "bg-emerald-600 text-white border-emerald-300";
+                  } else {
+                    zoneBorder = "border-red-500 bg-red-950/60";
+                    badgeStyle = "bg-red-600 text-white border-red-300";
+                  }
+                }
+
+                return `
+                  <div
+                    ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"
+                    ondrop="dropToDefinition(event, '${defItem.id}')"
+                    onclick="handleZoneTap('${defItem.id}')"
+                    class="drop-zone p-2.5 sm:p-3 rounded-xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${zoneBorder}">
+                    <div class="text-xs sm:text-sm text-slate-100 leading-snug flex-1">
+                      <span class="font-extrabold text-sky-400 mr-1">${i + 1}.</span> ${defItem.definition}
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2">
+                      ${assignedObj ? `
+                        <div
+                          draggable="${!isChecked}"
+                          ondragstart="dragStart(event, '${assignedObj.id}')"
+                          onclick="event.stopPropagation(); ${!isChecked ? `removeWordFromZone('${defItem.id}')` : ''}"
+                          title="${!isChecked ? 'Clique para devolver ao banco ou arraste para outra definição' : ''}"
+                          class="draggable-word px-3 py-1 rounded-lg font-bold text-xs border-2 shadow flex items-center gap-1.5 ${badgeStyle}">
+                          <span>${assignedObj.word}</span>
+                          ${!isChecked ? '<span class="text-[10px] opacity-80">✕</span>' : (assignedWordId === defItem.id ? '<span>✓</span>' : '<span>✗</span>')}
+                        </div>
+                      ` : `
+                        <div class="px-3 py-1 rounded-lg border border-dashed border-slate-500 text-[11px] text-slate-400 italic">
+                          Solte a palavra aqui
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Feedback em Português após confirmação (exibindo dinamicamente a letra correta sorteada)
+      if (isChecked) {
+        const score = checkQuestionScore(currentQuestionIndex);
+        const isFullHit = score === 1;
+        const dynamicFeedback = q.type === 'mcq'
+          ? `A alternativa correta é a <strong>${optionLabels[q.correctIndex]}</strong>.<br><br>${q.explanationBody}`
+          : q.explanationBody;
+
+        html += `
+          <div class="mt-3 p-3.5 sm:p-4 rounded-xl border-2 ${isFullHit ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-red-950/90 border-red-500 text-red-100'} shadow-md">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-base">${isFullHit ? '✅' : '⚠️'}</span>
+              <h3 class="font-bold text-xs sm:text-sm uppercase">
+                ${q.type === 'mcq'
+                  ? (isFullHit ? 'Resposta Correta!' : 'Resposta Incorreta!')
+                  : `Resultado da Associação: ${Math.round(score * 7)} de 7 acertos!`}
+              </h3>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
+              ${dynamicFeedback}
+            </div>
+          </div>
+        `;
+      }
+
+      // Habilita botão Verificar
+      const canVerify = !isChecked && (
+        q.type === 'mcq'
+          ? userAnswers[currentQuestionIndex] !== undefined
+          : (userAnswers[currentQuestionIndex] && Object.keys(userAnswers[currentQuestionIndex]).length === q.items.length)
+      );
+
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevQuestion()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Anterior
+          </button>
+
+          <button
+            onclick="checkAnswer()"
+            ${!canVerify ? 'disabled' : ''}
+            class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Verificar
+          </button>
+
+          ${currentQuestionIndex < questionsData.length - 1 ? `
+            <button
+              onclick="nextQuestion()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Próxima ►
+            </button>
+          ` : `
+            <button
+              onclick="showResultsSummary()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Finalizar
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function toggleBaseText() {
+      const box = document.getElementById('base-text-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    // Handlers Múltipla Escolha (Q1–Q10)
+    function selectOption(optIdx) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Handlers Drag & Drop + Tap (Q11)
+    function dragStart(ev, wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.dataTransfer.setData('text/plain', wordId);
+    }
+
+    function allowDrop(ev) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.preventDefault();
+      if (ev.currentTarget.classList.contains('drop-zone')) {
+        ev.currentTarget.classList.add('drag-over');
+      }
+    }
+
+    function dragLeave(ev) {
+      if (ev.currentTarget.classList.contains('drop-zone')) {
+        ev.currentTarget.classList.remove('drag-over');
+      }
+    }
+
+    function dropToDefinition(ev, targetDefId) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      if (checkedQuestions[currentQuestionIndex]) return;
+
+      const wordId = ev.dataTransfer.getData('text/plain');
+      if (!wordId) return;
+      assignWordToDefinition(wordId, targetDefId);
+    }
+
+    function dropToBank(ev) {
+      ev.preventDefault();
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const wordId = ev.dataTransfer.getData('text/plain');
+      if (!wordId) return;
+
+      const mapping = userAnswers[currentQuestionIndex] || {};
+      for (const defKey in mapping) {
+        if (mapping[defKey] === wordId) {
+          delete mapping[defKey];
+        }
+      }
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function assignWordToDefinition(wordId, targetDefId) {
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      for (const defKey in mapping) {
+        if (mapping[defKey] === wordId) {
+          delete mapping[defKey];
+        }
+      }
+      mapping[targetDefId] = wordId;
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function handleWordTap(wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      selectedWordForTap = (selectedWordForTap === wordId) ? null : wordId;
+      renderCurrentQuestion();
+    }
+
+    function handleZoneTap(targetDefId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      if (selectedWordForTap) {
+        assignWordToDefinition(selectedWordForTap, targetDefId);
+      }
+    }
+
+    function removeWordFromZone(defId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      delete mapping[defId];
+      userAnswers[currentQuestionIndex] = mapping;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function resetDnD() {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = {};
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function checkAnswer() {
+      const q = questionsData[currentQuestionIndex];
+      if (q.type === 'mcq' && userAnswers[currentQuestionIndex] === undefined) return;
+      if (q.type === 'dnd' && (!userAnswers[currentQuestionIndex] || Object.keys(userAnswers[currentQuestionIndex]).length < q.items.length)) return;
+
+      checkedQuestions[currentQuestionIndex] = true;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        selectedWordForTap = null;
+        renderQuestionMenu();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < questionsData.length - 1) {
+        currentQuestionIndex++;
+        selectedWordForTap = null;
+        renderQuestionMenu();
+        renderCurrentQuestion();
+      }
+    }
+
+    // Relatório Final de Desempenho
+    function showResultsSummary() {
+      let totalPoints = 0;
+      questionsData.forEach((q, idx) => {
+        totalPoints += checkQuestionScore(idx);
+      });
+
+      const totalQuestions = questionsData.length;
+      const percentageAccurate = ((totalPoints / totalQuestions) * 100).toFixed(1);
+      const scoreOutofTen = ((totalPoints / totalQuestions) * 10).toFixed(1);
+
+      const appContent = document.getElementById('app-content');
+
+      let summaryHtml = `
+        <div class="space-y-4 text-center py-1">
+          <div class="bg-slate-800/80 border border-sky-500/50 rounded-2xl p-3 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">UNIT / FITS • Padrão Strix Medicina</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Relatório de Desempenho Individual</h2>
+          </div>
+
+          <div class="bg-slate-900/90 text-white rounded-2xl p-4 shadow-xl border-2 border-sky-500 flex flex-col items-center justify-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sua Nota Final</span>
+            <div class="text-3xl sm:text-4xl font-black text-sky-400 my-1">${scoreOutofTen} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
+            <p class="text-xs text-slate-300 font-medium">Aproveitamento Global: <strong class="text-white">${percentageAccurate}%</strong> (${totalPoints.toFixed(1)} de ${totalQuestions} pontos)</p>
+          </div>
+
+          <div class="text-left border-t border-slate-700 pt-3 space-y-2">
+            <h3 class="font-bold text-xs sm:text-sm text-white uppercase border-b border-slate-700 pb-1">Revisão por Questão</h3>
+      `;
+
+      const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+
+      questionsData.forEach((q, idx) => {
+        const qScore = checkQuestionScore(idx);
+        const isFullHit = qScore === 1;
+
+        if (q.type === 'mcq') {
+          const userChoice = userAnswers[idx];
+          summaryHtml += `
+            <div class="p-2.5 rounded-xl border text-xs ${isFullHit ? 'bg-emerald-950/50 border-emerald-500/60' : 'bg-red-950/50 border-red-500/60'}">
+              <div class="flex items-center justify-between font-bold mb-0.5 text-white">
+                <span>${q.officialNumber} • ${q.category}</span>
+                <span class="${isFullHit ? 'text-emerald-400' : 'text-red-400'}">
+                  ${isFullHit ? '✅ Correta' : '❌ Incorreta'}
+                </span>
+              </div>
+              <p class="text-slate-300 text-[11px]">
+                Sua resposta: <strong>${userChoice !== undefined ? optionLabels[userChoice] : 'Não respondida'}</strong> | Gabarito Oficial: <strong class="text-emerald-400">${optionLabels[q.correctIndex]}</strong>
+              </p>
+            </div>
+          `;
+        } else {
+          const hits = Math.round(qScore * q.items.length);
+          summaryHtml += `
+            <div class="p-2.5 rounded-xl border text-xs ${isFullHit ? 'bg-emerald-950/50 border-emerald-500/60' : 'bg-amber-950/50 border-amber-500/60'}">
+              <div class="flex items-center justify-between font-bold mb-0.5 text-white">
+                <span>${q.officialNumber} • ${q.category}</span>
+                <span class="${isFullHit ? 'text-emerald-400' : 'text-amber-300'}">
+                  ${hits} / ${q.items.length} associações corretas
+                </span>
+              </div>
+              <p class="text-slate-300 text-[11px]">
+                Associação lexical das 7 palavras-chave destacadas em negrito no texto.
+              </p>
+            </div>
+          `;
+        }
+      });
+
+      summaryHtml += `
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
+            <button onclick="startQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🔄 Refazer Simulado (Novas Posições)
+            </button>
+            <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🏠 Tela Inicial
+            </button>
+          </div>
+        </div>
+      `;
+
+      appContent.innerHTML = summaryHtml;
+    }
+  </script>
+</body>
+</html>
